@@ -1,1 +1,44 @@
-Bot for Chat- 27.11.26 
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muthra Bot</title>
+<style>
+body{background:#075E54;font-family:sans-serif;margin:0}
+.box{max-width:400px;margin:auto;background:#ECE5DD;height:100vh;display:flex;flex-direction:column}
+.head{background:#075E54;color:white;padding:15px;font-weight:bold;font-size:20px}
+#chat{flex:1;padding:10px;overflow-y:auto}
+.msg{background:white;padding:10px;border-radius:10px;margin:5px;max-width:80%}
+.me{background:#DCF8C6;margin-left:auto}
+input{padding:12px;border:none;flex:1}
+button{background:#25D366;border:none;padding:12px;color:white;font-weight:bold}
+.row{display:flex}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="head">🟢 Muthra Bot 🤖</div>
+<div id="chat"><div class="msg">Vanakkam bro! 🙏 Naan Muthra Bot 😎 Enna venum? <br>1. Hi <br>2. Song <br>3. Joke <br>4. Love</div></div>
+<div class="row"><input id="t" placeholder="Type pannu bro..."><button onclick="send()">Send</button></div>
+</div>
+<script>
+function send(){
+let v=document.getElementById('t').value.toLowerCase();
+if(!v) return;
+let c=document.getElementById('chat');
+c.innerHTML+='<div class="msg me">'+v+'</div>';
+let r="Puriyala bro 😅 Hi nu type pannu";
+if(v.includes('hi')||v.includes('hello')||v.includes('vanakkam')) r="Vanakkam bro! 🙏 Eppdi irukka? 😍";
+if(v.includes('song')) r="🎵 Enna song venum bro? Ilayaraja ah? Anirudh ah? 😎";
+if(v.includes('joke')) r="😂 Oru joke: Teacher - Yen Late? Student - Sir, Board la 'School Ahead, Go Slow' nu potrundhuchu, adhan Slow ah vandhen! 🤣";
+if(v.includes('love')||v.includes('kadhal')) r="❤️ Ayyo Love ah? Yaaru bro adhu? Sollu Sollu 😍";
+if(v.includes('saptiya')||v.includes('saaptiya')) r="Sapten bro 😋 Neenga sapteengala? 🍚";
+if(v.includes('epdi')) r="Naan super ah irukken bro! 🔥 Neenga?";
+
+setTimeout(()=>{c.innerHTML+='<div class="msg">'+r+'</div>';c.scrollTop=9999},500);
+document.getElementById('t').value='';
+c.scrollTop=9999;
+}
+</script>
+</body>
+</html>
